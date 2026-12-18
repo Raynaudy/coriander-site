@@ -1,0 +1,207 @@
+/* Coriander site. Tokens from CorianderKit: Palette.swift (colours), Typography.swift (serif display), Tokens.swift (spacing, radius). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Palette, light */
+  --paper: #FAF8F4;
+  --surface: #F2EDE3;
+  --ink: #1D1C1A;
+  --ink-soft: #3D3931;
+  --accent: #2E5E47;
+  --accent-wash: #D1D9D1;
+  --separator: #D8D2C6;
+
+  /* Tokens: spacing and radius */
+  --xs: 8px;
+  --s: 12px;
+  --m: 16px;
+  --l: 24px;
+  --xl: 32px;
+  --xxl: 48px;
+  --page-margin: 20px;
+  --radius-small: 8px;
+  --radius-medium: 12px;
+
+  /* Font stacks: system only */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "New York", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161513;
+    --surface: #22201C;
+    --ink: #F2EFE8;
+    --ink-soft: #B3ACA1;
+    --accent: #9BD0B2;
+    --accent-wash: #313A33;
+    --separator: #3A3732;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: var(--l) var(--page-margin) var(--xxl);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m);
+  padding-bottom: var(--m);
+  border-bottom: 1px solid var(--separator);
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lang {
+  display: flex;
+  gap: var(--s);
+  font-size: 0.9375rem;
+}
+
+.lang a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: var(--xl) 0 var(--xs);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: var(--xl) 0 var(--xs);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--m);
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: var(--xs);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.updated {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Placeholders to replace before launch. Visible on purpose. */
+.todo {
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 0.3em;
+  border-radius: 4px;
+}
+
+.pages {
+  list-style: none;
+  padding: 0;
+  margin: var(--l) 0 0;
+  display: grid;
+  gap: var(--m);
+}
+
+.pages a {
+  display: block;
+  padding: var(--m);
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-medium);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pages a:hover {
+  text-decoration: underline;
+}
+
+.pages li + li {
+  margin-top: 0;
+}
+
+.site-footer {
+  margin-top: var(--xxl);
+  padding-top: var(--m);
+  border-top: 1px solid var(--separator);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s) var(--m);
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+section[lang="en"] {
+  margin-top: var(--xl);
+}
